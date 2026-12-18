@@ -1,0 +1,1188 @@
+/*
+ * The example's own look — the site's part: the page, the bar, the list,
+ * the cards, the map's buttons, the pins. Shared by the static example and
+ * the React one, so both look the same.
+ *
+ * Every colour is a variable, here at the top — a site's colours are these
+ * and the package's (--pg-locator-…), nothing else to change. Three
+ * palettes, each light and dark: Saltanat's (the default, the map as its
+ * style has it), garnet & blue (<html data-palette="garnet">) and purple &
+ * yellow ("purple") — these colour the map itself too.
+ *   --bg, --surface, --fg, --muted   the page, the boxes, the text
+ *   --line, --line-hover             the borders
+ *   --brand                          headings, the kind chosen, the counts
+ *   --accent, --accent-dark          the kicker, Near me, Reset, the settings
+ *   --current                        the store chosen in the list
+ *   --ink-brand, --ink-accent        on the white popup and the tip
+ *   --pin, --pin-ink                 the pins, when not the package's colour
+ */
+
+:root {
+    --bg: #f7f7f7;
+    --surface: #ffffff;
+    --fg: #2f2f2f;
+    --muted: #6b6b6b;
+    --line: rgba(34, 83, 88, 0.15);
+    --line-hover: rgba(34, 83, 88, 0.4);
+    --brand: #225358;
+    --accent: #a38f56;
+    --accent-dark: #887b56;
+    --current: #f3f0e7;
+    --pg-locator-colour: #225358;
+    --pg-locator-land: #dfe3e2;
+    --pg-locator-chosen: #a38f56;
+    --ink-brand: #225358;
+    --ink-accent: #887b56;
+    color-scheme: light;
+}
+:root[data-scheme="dark"] {
+    --bg: #111514;
+    --surface: #1a1f1e;
+    --fg: #e9ecea;
+    --muted: #9aa3a1;
+    --line: rgba(160, 200, 196, 0.16);
+    --line-hover: rgba(160, 200, 196, 0.4);
+    --brand: #8fc7c2;
+    --current: #232b29;
+    --pg-locator-colour: #3c8a83;
+    --pg-locator-land: #2b3331;
+    color-scheme: dark;
+}
+/* Garnet & blue. */
+:root[data-palette="garnet"] {
+    --line: rgba(0, 77, 152, 0.15);
+    --line-hover: rgba(0, 77, 152, 0.4);
+    --brand: #004d98;
+    --accent: #a50044;
+    --accent-dark: #7d0033;
+    --current: #fdf6dc;
+    --pg-locator-colour: #004d98;
+    --pg-locator-land: #e1e5ec;
+    --pg-locator-chosen: #edbb00;
+    --ink-brand: #004d98;
+    --ink-accent: #a50044;
+    /* The map too: garnet land, blue sea, gold streets. */
+    --pg-locator-map-land: #a50044;
+    --pg-locator-map-green: #96003d;
+    --pg-locator-map-water: #004d98;
+    --pg-locator-map-building: #8d0039;
+    --pg-locator-map-road: #edbb00;
+    --pg-locator-map-road-edge: #7d0033;
+    --pg-locator-map-border: #f3a6c2;
+    --pg-locator-map-text: #ffffff;
+    --pg-locator-map-text-halo: #5e0026;
+}
+:root[data-palette="garnet"][data-scheme="dark"] {
+    --bg: #0e1220;
+    --surface: #161b2c;
+    --line: rgba(120, 160, 220, 0.16);
+    --line-hover: rgba(120, 160, 220, 0.4);
+    --brand: #7fb2ec;
+    --accent: #e0457f;
+    --accent-dark: #c2306a;
+    --current: #1f2740;
+    --pg-locator-colour: #2a6fc0;
+    --pg-locator-land: #262c3d;
+    --pg-locator-map-land: #4a0820;
+    --pg-locator-map-green: #40061b;
+    --pg-locator-map-water: #0a2547;
+    --pg-locator-map-building: #5a0d29;
+    --pg-locator-map-road: #b58f00;
+    --pg-locator-map-road-edge: #2f0414;
+    --pg-locator-map-border: #a3476a;
+    --pg-locator-map-text: #f6dfe7;
+    --pg-locator-map-text-halo: #24030f;
+}
+/* Purple & yellow: purple land, yellow streets. */
+:root[data-palette="purple"] {
+    --line: rgba(75, 31, 138, 0.15);
+    --line-hover: rgba(75, 31, 138, 0.4);
+    --brand: #4b1f8a;
+    --accent: #7a3fd1;
+    --accent-dark: #5f2cab;
+    --current: #f3edfc;
+    --pg-locator-colour: #2a0f54;
+    --pg-locator-land: #e4deee;
+    --pg-locator-chosen: #ffd400;
+    --ink-brand: #4b1f8a;
+    --ink-accent: #7a3fd1;
+    /* Yellow pins: they stand out on the purple. */
+    --pin: #ffd400;
+    --pin-ink: #2a0f54;
+    --pg-locator-map-land: #6a35b5;
+    --pg-locator-map-green: #5f2fa6;
+    --pg-locator-map-water: #371270;
+    --pg-locator-map-building: #5b2a9f;
+    --pg-locator-map-road: #ffd400;
+    --pg-locator-map-road-edge: #4b1f8a;
+    --pg-locator-map-border: #c7a6f2;
+    --pg-locator-map-text: #ffffff;
+    --pg-locator-map-text-halo: #341069;
+}
+:root[data-palette="purple"][data-scheme="dark"] {
+    --bg: #110d1a;
+    --surface: #1a1427;
+    --line: rgba(180, 150, 230, 0.16);
+    --line-hover: rgba(180, 150, 230, 0.4);
+    --brand: #c3a3f5;
+    --accent: #9b6be6;
+    --accent-dark: #8354cf;
+    --current: #261c3a;
+    --pg-locator-colour: #7a3fd1;
+    --pg-locator-land: #2c2440;
+    --pg-locator-map-land: #2b1450;
+    --pg-locator-map-green: #261147;
+    --pg-locator-map-water: #130626;
+    --pg-locator-map-building: #351b60;
+    --pg-locator-map-road: #c9a800;
+    --pg-locator-map-road-edge: #1c0b38;
+    --pg-locator-map-border: #7c5ab0;
+    --pg-locator-map-text: #ece2fb;
+    --pg-locator-map-text-halo: #150729;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+body {
+    font:
+        16px/1.55 system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+}
+a {
+    color: inherit;
+}
+svg {
+    flex: none;
+}
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- The page's head ---------- */
+.intro {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 1rem;
+    display: grid;
+    gap: 1rem;
+}
+.intro h1 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: -0.02em;
+}
+.links {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+.links a {
+    color: var(--brand);
+}
+.intro > p {
+    max-width: 44rem;
+    color: var(--muted);
+}
+.scheme {
+    display: inline-flex;
+    width: fit-content;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+.scheme button {
+    padding: 0.35rem 0.8rem;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: var(--muted);
+    background: none;
+    cursor: pointer;
+}
+.scheme button[aria-pressed="true"] {
+    color: var(--bg);
+    background: var(--fg);
+}
+.settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+.choices a {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    text-decoration: none;
+}
+.choices a[aria-current="true"] {
+    color: var(--bg);
+    background: var(--fg);
+    border-color: var(--fg);
+}
+
+/* ---------- A section and its title ---------- */
+.finder,
+.provinces {
+    max-width: 87.5rem;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+.finder-title {
+    max-width: 52rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+}
+.kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.finder-title h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--brand);
+}
+.rule {
+    width: 3.75rem;
+    height: 3px;
+    background: var(--brand);
+}
+.finder-title > p:last-child {
+    color: var(--muted);
+}
+
+/* ---------- The bar: the place, the search, Near me ---------- */
+.bar {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+.bar select,
+.bar input {
+    width: 100%;
+    height: 3.25rem;
+    border: 0;
+    padding: 0 1rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--fg);
+    background: transparent;
+}
+/* No ring round the select and the search when focused. */
+.bar select:focus,
+.bar input:focus {
+    outline: 2px solid transparent;
+}
+.bar input::placeholder {
+    color: var(--muted);
+}
+.bar-place {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+}
+/* The select's own arrow is the browser's, at its edge: ours instead, the
+   same room on its right as the text has on its left. */
+.bar-place select {
+    appearance: none;
+    padding-right: 2.75rem;
+    cursor: pointer;
+}
+.bar-place::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+.bar-search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+}
+.bar-search svg,
+.near svg,
+.store-info svg,
+.store-go svg,
+.map-button svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.bar-search svg {
+    color: var(--accent);
+}
+.bar-search input {
+    padding-left: 0.75rem;
+}
+/* Near me, at the list's head. */
+.list-tools {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.near {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--accent);
+    background: none;
+    cursor: pointer;
+    transition:
+        color 0.2s,
+        background 0.2s;
+}
+.near[aria-busy="true"] {
+    opacity: 0.7;
+    cursor: progress;
+}
+.near[aria-busy="true"] svg {
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+.bar-compact {
+    margin-top: 2rem;
+}
+
+/* The settings: the list as the map moves; the address. */
+.follow + .follow {
+    margin-top: 0.5rem;
+}
+.follow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--accent);
+    font-size: 0.875rem;
+}
+.follow-label {
+    margin-right: 0.25rem;
+    color: var(--muted);
+}
+.follow button {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: inherit;
+    color: var(--fg);
+    background: var(--surface);
+    cursor: pointer;
+}
+.follow button[aria-pressed="true"] {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* The kinds. */
+.kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.kinds button {
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--fg);
+    background: var(--surface);
+    cursor: pointer;
+}
+.kinds button[aria-pressed="true"] {
+    color: #fff;
+    background: var(--brand);
+    border-color: var(--brand);
+}
+:root[data-scheme="dark"] .kinds button[aria-pressed="true"] {
+    color: #111514;
+}
+
+/* Near me, refused or not known. */
+.located-no {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--accent);
+    font-size: 0.875rem;
+    background: var(--surface);
+}
+.finder:is([data-pg-locator-located="denied"], [data-pg-locator-located="unavailable"], [data-pg-locator-located="timeout"]) .located-no {
+    display: block;
+}
+
+/* ---------- The list and the map: the map on top on a phone ---------- */
+/* No gap: the list and the map side by side, one border between. */
+.split {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5rem;
+}
+.map-box {
+    position: relative;
+    order: -1;
+    height: 22rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+.map {
+    position: absolute;
+    inset: 0;
+}
+.list-box {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-top: 0;
+    background: var(--surface);
+}
+.list-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+/* Every filter off: shown while there is one. */
+.reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--accent);
+    background: none;
+    cursor: pointer;
+}
+.reset[hidden] {
+    display: none;
+}
+.reset span {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+.list-head b {
+    color: var(--brand);
+}
+.provinces .list-head {
+    padding: 1.5rem 0 1rem;
+    border: 0;
+}
+/* A column: the stores' order is CSS's — nearest first, once located. */
+.list {
+    display: flex;
+    flex-direction: column;
+    max-height: 30rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0;
+    list-style: none;
+}
+.empty {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--muted);
+}
+.empty b {
+    color: var(--brand);
+}
+/* Which empty: a word no store has (Enter finds the place), a place not
+   found, or the filters. */
+.empty > p {
+    display: none;
+}
+[data-pg-locator]:not([data-pg-locator-unfound]) .empty-filter,
+[data-pg-locator][data-pg-locator-unfound]:not([data-pg-locator-found="none"]) .empty-word,
+[data-pg-locator][data-pg-locator-found="none"] .empty-none {
+    display: block;
+}
+/* The place found. */
+.found-note {
+    display: none;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--muted);
+    background: var(--current);
+}
+.found-note b {
+    color: var(--brand);
+}
+.finder[data-pg-locator-found="true"] .found-note {
+    display: block;
+}
+.bar-search input[aria-busy="true"] {
+    cursor: progress;
+}
+
+/* A store in the list. */
+.store {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+.store[data-pg-locator-current] {
+    border-left-color: var(--accent);
+    background: var(--current);
+}
+/* The keyboard on a store: its ground, no box round it. */
+.store:focus-visible {
+    outline: none;
+    background: var(--current);
+}
+.store-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+}
+.store h3,
+.card h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--brand);
+}
+.store-kind {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+.store-place,
+.card-place {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.store-info {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+}
+.store-info li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+.store-info svg {
+    margin-top: 0.2rem;
+    color: var(--accent);
+}
+.store-info a {
+    text-decoration: none;
+}
+/* How far: once Near me has said. */
+.store-away {
+    display: none !important;
+    font-weight: 600;
+    color: var(--brand);
+}
+.finder:is([data-pg-locator-located="true"], [data-pg-locator-found="true"]) .store-away {
+    display: flex !important;
+}
+.store-go {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--brand);
+    text-decoration: none;
+    transition:
+        color 0.2s,
+        background 0.2s,
+        border-color 0.2s;
+}
+
+/* ---------- The map's buttons ---------- */
+.map-button {
+    position: absolute;
+    z-index: 500;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    background: var(--surface);
+    cursor: pointer;
+}
+.map-full {
+    left: 0.75rem;
+    bottom: 0.75rem;
+}
+.map-zoom {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 500;
+    display: grid;
+    gap: 1px;
+}
+.map-zoom .map-button {
+    position: static;
+}
+/* Search this area: at the map's foot, in the middle. */
+.map-area {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 500;
+    transform: translateX(-50%);
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg);
+    background: var(--surface);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+.map-area[hidden] {
+    display: none;
+}
+.map-box:fullscreen {
+    height: 100%;
+    border: 0;
+}
+
+/* The pin: the house in a circle; a cluster, its count at the corner. */
+.pin {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid var(--pin-ink, #fff);
+    border-radius: 50%;
+    background: var(--pin, var(--pg-locator-colour));
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.pin svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: var(--pin-ink, #fff);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.pg-locator-cluster .pin {
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+/* The popup. */
+.leaflet-popup-content-wrapper {
+    border-radius: 0;
+}
+.pg-locator-popup {
+    display: grid;
+    gap: 0.35rem;
+    font:
+        0.875rem/1.45 system-ui,
+        sans-serif;
+}
+.pg-locator-popup b {
+    font-size: 1rem;
+    color: var(--ink-brand);
+}
+.pg-locator-popup a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ink-accent);
+}
+.pg-locator-popup svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+/* ---------- The provinces ---------- */
+.country {
+    position: relative;
+}
+.country svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+/* The name under the mouse; a dot when it has a store. */
+.tip[data-pg-locator-has]::before {
+    content: "• ";
+    color: var(--accent);
+}
+.tip {
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    color: #fff;
+    background: var(--ink-brand);
+    white-space: nowrap;
+}
+.cards {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+.card {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.credits {
+    max-width: 87.5rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 4rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+}
+
+/* ---------- Pins of your own ---------- */
+:root {
+    --tag-visit: #c2570c;
+    --tag-customer: #1a7f4b;
+    --tag-meet: #2f5fd0;
+}
+.tag-visit {
+    --tag: var(--tag-visit);
+}
+.tag-customer {
+    --tag: var(--tag-customer);
+}
+.tag-meet {
+    --tag: var(--tag-meet);
+}
+.pin[class*="tag-"] {
+    --pin: var(--tag);
+    --pin-ink: #fff;
+}
+.pins i {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: var(--tag);
+}
+.pins .kinds span {
+    opacity: 0.65;
+}
+.pins .kinds button[aria-pressed="true"] i {
+    background: currentColor;
+}
+.bar-press {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--brand);
+    background: none;
+    cursor: pointer;
+}
+.bar-press svg,
+.list-search svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.bar-press .when-on,
+.bar-press[aria-pressed="true"] .when-off {
+    display: none;
+}
+.bar-press[aria-pressed="true"] .when-on {
+    display: inline;
+}
+.bar-press[aria-pressed="true"] {
+    color: #fff;
+    background: var(--accent);
+}
+/* What was found, to choose from. */
+.spots {
+    border: 1px solid var(--line);
+    border-top: 0;
+    background: var(--surface);
+}
+.spots[hidden] {
+    display: none;
+}
+.spots button {
+    display: grid;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    color: var(--muted);
+    background: none;
+    cursor: pointer;
+}
+.spots button:last-child {
+    border-bottom: 0;
+}
+.spots b {
+    font-size: 0.9375rem;
+    color: var(--brand);
+}
+/* What to do: one at a time. */
+.pin-say {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--accent);
+    font-size: 0.875rem;
+    background: var(--surface);
+}
+.pins[data-pg-locator-pinning]:not([data-pg-locator-draft]) .say-press,
+.pins[data-pg-locator-pin-found="none"] .say-none,
+.pins[data-pg-locator-pin-found="short-link"] .say-short-link {
+    display: block;
+}
+.pin-form {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+    background: var(--current);
+}
+.pin-form[hidden],
+.removed[hidden] {
+    display: none;
+}
+.pin-form > label {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--muted);
+}
+.pin-form input:not([type="radio"]) {
+    width: 100%;
+    height: 2.6rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line-hover);
+    border-radius: 0;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--fg);
+    background: var(--surface);
+}
+.pin-form input:not([type="radio"]):focus {
+    border-color: var(--accent);
+    outline: none;
+}
+.pin-form fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    border: 0;
+}
+.pin-form legend {
+    margin-bottom: 0.3rem;
+    color: var(--muted);
+}
+.pin-form fieldset label {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line-hover);
+    border-radius: 999px;
+    background: var(--surface);
+    cursor: pointer;
+}
+.pin-form fieldset label:has(:checked) {
+    color: #fff;
+    border-color: var(--tag);
+    background: var(--tag);
+}
+.pin-form fieldset label:has(:checked) i {
+    background: #fff;
+}
+.pin-form fieldset label:has(:focus-visible) {
+    border-color: var(--fg);
+}
+.pin-form [type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+.pin-hint {
+    color: var(--muted);
+}
+.pin-form-do {
+    display: flex;
+    gap: 0.5rem;
+}
+.pin-form-do button {
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--line-hover);
+    font: inherit;
+    color: var(--fg);
+    background: none;
+    cursor: pointer;
+}
+.pin-form-do [type="submit"] {
+    border-color: var(--brand);
+    color: var(--surface);
+    background: var(--brand);
+}
+/* With the form open, the panel scrolls as one. */
+.pins .list-box:has(.pin-form:not([hidden])) {
+    overflow-y: auto;
+}
+.pins .list-box:has(.pin-form:not([hidden])) .list {
+    flex: none;
+    max-height: none;
+}
+.list-search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--accent);
+}
+.list-search input {
+    width: 100%;
+    height: 2.75rem;
+    border: 0;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--fg);
+    background: none;
+    outline: none;
+}
+.removed {
+    padding: 0.7rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+    background: var(--current);
+}
+.removed button,
+.pin-remove {
+    padding: 0;
+    border: 0;
+    font: inherit;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--accent);
+    background: none;
+    cursor: pointer;
+}
+.no-pins {
+    display: none;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--muted);
+}
+.list:empty + .no-pins {
+    display: block;
+}
+/* The one not yet saved. */
+.pin-new {
+    --pin: var(--accent);
+    --pin-ink: #fff;
+}
+/* The tag in the list: pressed, changed. Its arrow ours, with room on its
+   right as the word has on its left. */
+.pin-tag {
+    appearance: none;
+    padding: 0.25rem 1.6rem 0.25rem 0.7rem;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.75rem;
+    color: #fff;
+    background: var(--tag)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E")
+        right 0.7rem center / 0.5rem no-repeat;
+    cursor: pointer;
+}
+.pin-tag option {
+    color: #222;
+}
+.pin-address,
+.pin-note {
+    font-size: 0.9375rem;
+}
+.pin-note {
+    color: var(--muted);
+}
+.pins[data-pg-locator-located="true"] .pin-away,
+.pins[data-pg-locator-found="true"] .pin-away {
+    display: block !important;
+}
+.pin-do {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+}
+
+@media (hover: hover) {
+    .spots button:hover {
+        background: var(--current);
+    }
+    .near:hover {
+        color: #fff;
+        background: var(--accent);
+    }
+    .kinds button:hover,
+    .follow button:hover,
+    .map-area:hover,
+    .reset:hover,
+    .map-button:hover {
+        border-color: var(--line-hover);
+    }
+    /* Get directions: green, its words and arrow white. */
+    .store-go:hover {
+        color: #fff;
+        background: var(--pg-locator-colour);
+        border-color: var(--pg-locator-colour);
+    }
+    .store:hover {
+        background: var(--current);
+    }
+    .choices a:hover {
+        border-color: var(--line-hover);
+    }
+}
+
+@media (min-width: 48rem) {
+    .bar {
+        flex-direction: row;
+    }
+    .bar-press {
+        border-top: 0;
+        border-left: 1px solid var(--line);
+    }
+    .bar-place {
+        width: 15rem;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+    }
+    .bar-compact .bar-place {
+        order: 1;
+        border-right: 0;
+        border-left: 1px solid var(--line);
+    }
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .map-box {
+        height: 28rem;
+    }
+}
+@media (min-width: 64rem) {
+    /* The map 16:9; the list beside it as tall as the map — its own
+       height left out of the row's, its stores scrolling inside. */
+    .split {
+        display: grid;
+        grid-template-columns: 26rem 1fr;
+    }
+    .map-box {
+        order: 0;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border-left: 0;
+    }
+    .list-box {
+        contain: size;
+        min-height: 0;
+        border-top: 1px solid var(--line);
+    }
+    .list {
+        flex: 1;
+        max-height: none;
+    }
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

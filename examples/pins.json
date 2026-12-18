@@ -1,0 +1,8 @@
+[
+    { "id": "kaya-yapi", "name": "Kaya Yapı", "tag": "customer", "address": "Sivas Blv. No:118, Kocasinan / Kayseri", "note": "Account 120.01.014", "lat": 38.7342, "lng": 35.5124 },
+    { "id": "demir-makina", "name": "Demir Makina", "tag": "customer", "address": "OSB 14. Cad. No:22, Melikgazi / Kayseri", "note": "Account 120.01.027", "lat": 38.7079, "lng": 35.3716 },
+    { "id": "anadolu-ambalaj", "name": "Anadolu Ambalaj", "tag": "visit", "address": "1. OSB Büyük Kayacık Mah., Selçuklu / Konya", "note": "Tuesday, with the new price list", "lat": 37.9921, "lng": 32.5486 },
+    { "id": "ege-lojistik", "name": "Ege Lojistik", "tag": "visit", "address": "Işıkkent Mah. 6169 Sk. No:9, Bornova / İzmir", "note": "Ask for the warehouse tour", "lat": 38.4283, "lng": 27.2481 },
+    { "id": "bogaz-tasarim", "name": "Boğaz Tasarım", "tag": "meet", "address": "Kemankeş Cad. No:31, Beyoğlu / İstanbul", "note": "Met at the fair in October", "lat": 41.0239, "lng": 28.9786 },
+    { "id": "baskent-ofis", "name": "Başkent Ofis", "tag": "meet", "address": "Turan Güneş Blv. No:64, Çankaya / Ankara", "note": "Recommended by Demir Makina", "lat": 39.8467, "lng": 32.8472 }
+]

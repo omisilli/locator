@@ -1,0 +1,57 @@
+{
+    "name": "@plusguard/locator",
+    "version": "1.0.0",
+    "description": "A list and a map as one, on Leaflet and OpenFreeMap: stores, dealers, customers, visits — anything with a place. Filtered by place, kind and search in any language, the nearest first from where you are, shareable links, a province map, the map in your colours, and pins of your own. No key, no bill.",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./index.css": "./index.css"
+    },
+    "files": [
+        "dist",
+        "index.ts",
+        "modules.d.ts",
+        "index.css",
+        "README.md",
+        "LICENSE"
+    ],
+    "sideEffects": [
+        "*.css"
+    ],
+    "peerDependencies": {
+        "leaflet": "^1.9.4",
+        "leaflet.markercluster": "^2.0.0",
+        "maplibre-gl": "^5.0.0 || ^6.0.0",
+        "@maplibre/maplibre-gl-leaflet": "^0.1.4"
+    },
+    "scripts": {
+        "build": "npx -p typescript tsc index.ts --outDir dist --declaration --target es2020 --module es2020 --lib dom,dom.iterable,es2020 --strict"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "license": "MIT",
+    "author": "PlusGuard",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/omisilli/locator.git"
+    },
+    "keywords": [
+        "locator",
+        "store-locator",
+        "dealer-locator",
+        "map",
+        "leaflet",
+        "openfreemap",
+        "marker-cluster",
+        "geolocation",
+        "crm",
+        "pins",
+        "vanilla"
+    ]
+}
